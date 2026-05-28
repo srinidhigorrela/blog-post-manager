@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Blog Post Manager</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <h2>Blog Post Manager</h2>
+
+    <div class="nav-links">
+        <span onclick="showSection('home')">Home</span>
+        <span onclick="showSection('create')">Create Blog</span>
+        <span onclick="showSection('edit')">Edit Blog</span>
+        <span onclick="showSection('view')">View Blog</span>
+        <span onclick="logout()">Logout</span>
+    </div>
+
+    <div class="profile">
+        <span class="welcome-text">Welcome <span id="navUser">User</span> 👋</span>
+        <img src="https://cdn-icons-png.flaticon.com/512/149/149071.png" onclick="toggleProfile()">
+    </div>
+</div>
+
+<!-- PROFILE BOX -->
+<div id="profileBox" class="profile-box">
+    <h3>👤 User Profile</h3>
+    <p><b>Name:</b> <span id="username"></span></p>
+    <p><b>Email:</b> <span id="useremail"></span></p>
+    <p><b>Your Posts:</b> <span id="userPosts"></span></p>
+    <input type="file" onchange="uploadImage(event)">
+    <img id="profilePic" width="80">
+</div>
+
+<!-- ================= HOME ================= -->
+<div id="home" class="section active">
+
+    <div class="hero">
+        <h1>Write. Share. Inspire.</h1>
+    </div>
+
+    <h2>Explore Categories</h2>
+
+    <div class="categories">
+
+        <div class="cat-card tech" onclick="filterCategory('technology')">
+            <span>Technology</span>
+        </div>
+
+        <div class="cat-card business" onclick="filterCategory('business')">
+            <span>Business</span>
+        </div>
+
+        <div class="cat-card education" onclick="filterCategory('education')">
+            <span>Education</span>
+        </div>
+
+        <div class="cat-card startup" onclick="filterCategory('startup')">
+            <span>Startup</span>
+        </div>
+
+        <div class="cat-card finance" onclick="filterCategory('finance')">
+            <span>Finance</span>
+        </div>
+
+        <div class="cat-card marketing" onclick="filterCategory('marketing')">
+            <span>Marketing</span>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ================= CREATE ================= -->
+<div id="create" class="section">
+
+    <div class="form-box create-box">
+
+        <h2>Create Blog</h2>
+
+        <input type="text" id="title" placeholder="Blog Title">
+
+        <input type="text" id="category" placeholder="Category (Technology, Business...)">
+
+        <input type="file" id="imageInput">
+
+        <textarea id="content" placeholder="Write your blog..."></textarea>
+
+        <button onclick="addPost()">Publish Post</button>
+
+    </div>
+
+</div>
+
+<!-- ================= EDIT ================= -->
+<div id="edit" class="section">
+    <h2>Your Blogs</h2>
+    <div id="editPosts"></div>
+</div>
+
+<!-- ================= VIEW ================= -->
+<div id="view" class="section">
+    <h2>All Blogs</h2>
+    <div id="viewPosts"></div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

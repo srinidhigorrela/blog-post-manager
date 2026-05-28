@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Blog Post Manager</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="main-container">
+
+    <div class="left-side">
+        <div class="overlay">
+            <h1>Welcome to Blog Post Manager</h1>
+            <p>Create, manage, and explore blogs beautifully 🚀</p>
+        </div>
+    </div>
+
+    <div class="right-side">
+
+        <div class="form-box">
+
+            <h2 id="formTitle">Create Account</h2>
+
+            <!-- SIGNUP -->
+            <div id="signupForm">
+                <input type="text" id="signupUser" placeholder="Username">
+                <input type="email" id="signupEmail" placeholder="Email">
+                <input type="password" id="signupPass" placeholder="Password">
+
+                <button onclick="signup()">Create Account</button>
+
+                <p>
+                    Already have an account?
+                    <span onclick="showLogin()" style="color:blue;cursor:pointer;">Login</span>
+                </p>
+            </div>
+
+            <!-- LOGIN -->
+            <div id="loginForm" style="display:none;">
+                <input type="text" id="loginUser" placeholder="Username">
+                <input type="password" id="loginPass" placeholder="Password">
+                <button onclick="login()">Login</button>
+
+                <p>
+                    Don't have an account?
+                    <span onclick="showSignup()" style="color:blue;cursor:pointer;">Signup</span>
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
